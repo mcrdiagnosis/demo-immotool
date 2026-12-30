@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de correo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #E3E7EA; color: #0D0F12; width: 100%">
+<div style="background: #0B0D10; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px"><img src="assets/logo_claro.webp" alt="IMMOTOOL Shop" style="display: block; height: 54px; width: auto"><span class="nm" style="color: #C3CAD1; font-size: 15px">{{ ref }}</span></div>
+<div style="position: relative; height: 210px; overflow: hidden; background: #07090B"><img src="{{ foto }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ pos }}"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,9,11,.92), rgba(7,9,11,.1))"></div><h1 class="xl" style="position: absolute; left: 32px; right: 32px; bottom: 24px; color: #fff; font-size: 36px">{{ titulo }}</h1></div>
+<div style="background: #fff; padding: 30px 32px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 17px">Hola, {{ cli }}. {{ texto }}</p>
+<sc-if value="{{ progreso }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px"><sc-for list="{{ barra }}" as="b" hint-placeholder-count="5"><span style="height: 5px; background: {{ b.f }}"></span></sc-for></div></sc-if>
+<sc-if value="{{ hayDato }}" hint-placeholder-val="{{ false }}"><div style="background: #F3F5F6; padding: 18px 20px"><span style="color: #525B65">{{ datoN }}</span><br><strong class="nm lg" style="font-size: 24px">{{ dato }}</strong></div></sc-if>
+<a href="Seguimiento.dc.html" onClick="{{ pulsa }}" class="b b-r" style="min-height: 56px; font-size: 18px">{{ boton }}</a>
+<div style="display: flex; flex-direction: column"><sc-for list="{{ c.l }}" as="l" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #CFD5DA"><div style="position: relative; width: 64px; height: 64px; overflow: hidden"><img src="{{ l.foto }}" alt="" style="position: absolute; max-width: none; left: {{ l.fx }}; top: {{ l.fy }}; width: {{ l.fw }}; height: {{ l.fh }}"></div><div style="line-height: 1.35; font-size: 15px"><strong style="font-weight: 620">{{ l.n }}</strong><br><span class="nm" style="color: #525B65">{{ l.q }} × {{ l.uni }}</span></div><strong class="nm">{{ l.tot }}</strong></div></sc-for></div>
+<sc-if value="{{ totales }}" hint-placeholder-val="{{ true }}"><div class="nm" style="border-top: 1.5px solid #0D0F12; padding-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px"><span>Subtotal</span><span style="text-align: right">{{ c.subT }}</span><span>{{ c.envN }}</span><span style="text-align: right">{{ c.envT }}</span><span>IVA 21 %</span><span style="text-align: right">{{ c.ivaT }}</span><strong style="font-size: 19px">Total</strong><strong style="font-size: 19px; text-align: right">{{ c.totT }}</strong></div></sc-if>
+<p style="color: #525B65">{{ cierre }}</p>
+</div>
+<div style="padding: 24px 32px; font-size: 14px; color: #404852; line-height: 1.6">IMMOTOOL AUTOMOTIVE SOLUTIONS S.L.U.<br>C/ Juan Ramón Jiménez, 25, 12006 Castellón<br>WhatsApp +34 648 819 130</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tipo":{"editor":"enum","options":["confirmado","pago","enviado","licencia","entregado","carrito"],"default":"confirmado"},"$preview":{"width":640,"height":1200}}'>
+class Component extends DCLogic {
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+renderVals(){const I=window.IMMO;if(!I)return {barra:[],c:{l:[]}};const t=this.props.tipo||'confirmado';const E={confirmado:0,pago:1,licencia:2,enviado:3,entregado:4,carrito:0};
+let p=this.props.num&&I.pedido(this.props.num);if(!p){const ej={confirmado:'IMT-1048',pago:'IMT-1047',enviado:'IMT-1045',entregado:'IMT-1042'}[t];p=(ej&&I.pedido(ej))||{num:'IMT-1040',cli:'Taller de ejemplo',lin:t==='licencia'?[{id:205,q:1},{id:393,q:1}]:[{id:453,q:1},{id:136,q:1}],env:'casa',seg:'',pago:'tarjeta',ciu:'Madrid'};}
+const c=I.cuenta(p.lin,p.env),tr=p.pago==='transferencia';const F={confirmado:['assets/g_cocheA.webp','60% 60%'],pago:['assets/g_ecu.webp','50% 45%'],enviado:['assets/g_rx.webp','60% 55%'],licencia:['assets/g_chip.webp','50% 50%'],entregado:['assets/g_banco.webp','50% 72%'],carrito:['assets/g_llave.webp','50% 46%']}[t];
+const X={confirmado:['Hemos recibido tu pedido',tr?'En cuanto nos llegue la transferencia lo preparamos.':'Ya está registrado y lo vamos a preparar. Te avisaremos en cada paso.','Seguir el pedido',tr?'Concepto de la transferencia':'',p.num],pago:['Pago recibido','Tu pago está confirmado y adjuntamos la factura en PDF. Preparamos el pedido en Castellón.','Seguir el pedido','Factura','F-'+p.num.slice(4)+'.pdf'],enviado:['Tu pedido va de camino','Ha salido de Castellón hacia '+p.ciu+'. Puedes ver por dónde va en cualquier momento.','Ver por dónde va','Número de seguimiento',p.seg],licencia:['Tu activación está lista','Sigue los pasos de la guía para activar la licencia en tu equipo. Si te atascas, te ayudamos por WhatsApp.','Ver los pasos de activación','Código de activación','XXXX-XXXX-XXXX'],entregado:['¿Ha llegado todo bien?','Nos consta que ya tienes el pedido. Si tienes dudas con la puesta en marcha, estamos al otro lado del WhatsApp.','Valorar la compra','',''],carrito:['Te guardamos la cesta','Dejaste estos productos sin terminar de comprar. Si no sabes si te sirven, dinos la referencia y lo comprobamos.','Volver a mi cesta','','']}[t];
+return {ref:t==='carrito'?'':p.num,foto:F[0],pos:F[1],titulo:X[0],cli:p.cli,texto:X[1],boton:X[2],hayDato:!!X[3]&&!!X[4],datoN:X[3],dato:X[4],progreso:t!=='carrito',barra:[0,1,2,3,4].map(i=>({f:i<=E[t]?'#E0161F':'#CFD5DA'})),c,totales:t!=='entregado',cierre:t==='carrito'?'Si ya no lo necesitas, no tienes que hacer nada.':'¿Alguna duda? Responde a este email o escríbenos por WhatsApp.',pulsa:(e)=>I.ir(t==='carrito'?'catalogo':'seguimiento',t==='carrito'?{fil:{}}:I.pedido(p.num)?{ult:p.num}:null,e)};}
+}
+</script>
+</body>
+</html>

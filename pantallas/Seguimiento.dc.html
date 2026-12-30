@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Seguimiento del pedido</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #F3F5F6">
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<section class="osc" style="background: #07090B; color: #fff; overflow: hidden"><div class="caja dos" style="padding-block: clamp(32px, 4vw, 64px); align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h1 class="xl" style="font-size: clamp(38px, 5.2vw, 76px)">{{ titular }}</h1>
+<p style="font-size: 20px; max-width: 40ch; color: #D5DBE0">{{ detalle }}</p>
+<form onSubmit="{{ busca }}" style="display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 520px; align-items: flex-end"><div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px"><label for="np" style="font-weight: 600">Número de pedido</label><input id="np" class="campo osc-c nm" value="{{ txt }}" onChange="{{ escribe }}" placeholder="IMT-1045" aria-invalid="{{ mal }}"></div><button type="submit" class="b b-r">Buscar</button></form>
+<sc-if value="{{ mal }}" hint-placeholder-val="{{ false }}"><p role="alert" style="color: #FFB3B6">No encontramos ese número. Está en el email de confirmación y empieza por IMT.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ peds }}" as="x" hint-placeholder-count="4"><button type="button" class="chip osc-c nm" aria-pressed="{{ x.on }}" onClick="{{ x.elige }}">{{ x.n }}</button></sc-for></div>
+</div>
+<svg role="img" aria-label="{{ mapaTxt }}" viewBox="0 0 720 580" style="width: 100%; height: auto; overflow: visible"><path d="{{ mapa }}" stroke="#4A535D" stroke-width="5" stroke-linecap="round" fill="none"></path><sc-if value="{{ viaja }}" hint-placeholder-val="{{ true }}"><path d="{{ rt.d }}" stroke="#E0161F" stroke-width="3" stroke-opacity=".55" fill="none"></path><path class="{{ clsRuta }}" d="{{ rt.d }}" stroke="#fff" stroke-width="7" fill="none"></path><circle cx="{{ rt.bx }}" cy="{{ rt.by }}" r="9" fill="{{ finCol }}" stroke="#fff" stroke-width="3"></circle><text x="{{ rt.bx }}" y="{{ rt.ty }}" fill="#fff" font-size="21" font-weight="650" text-anchor="middle">{{ ciu }}</text></sc-if><circle cx="{{ rt.ax }}" cy="{{ rt.ay }}" r="11" fill="#E0161F" stroke="#fff" stroke-width="3"></circle><text x="{{ rt.ax }}" y="{{ rt.ay }}" dx="20" dy="7" fill="#fff" font-size="21" font-weight="650">Castellón</text></svg>
+</div></section>
+<div class="caja" style="padding-block: clamp(32px, 4vw, 56px) 88px; display: flex; flex-direction: column; gap: 28px">
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px"><sc-for list="{{ pasos }}" as="s" hint-placeholder-count="5"><li style="display: flex; flex-direction: column; gap: 10px"><span aria-hidden="true" style="display: flex; align-items: center; gap: 0"><i class="{{ s.cls }}" style="width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; background: {{ s.f }}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" style="opacity: {{ s.ok }}"><path d="M2 6.5l3 3 5-7"></path></svg></i><b style="flex: 1; height: 4px; background: #CFD5DA; overflow: hidden"><u style="display: block; height: 4px; background: #E0161F; transform-origin: left; transform: scaleX({{ s.l }}); transition: transform .8s"></u></b></span><strong style="font-size: 18px; color: {{ s.c }}">{{ s.n }}</strong><span class="nm" style="color: #525B65; font-size: 15px">{{ s.h }}</span></li></sc-for></ol>
+<div class="dos" style="align-items: start; gap: 16px">
+<section class="mu" style="background: #fff; padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 16px"><h2 class="lg" style="font-size: 24px">Pedido <span class="nm">{{ num }}</span></h2>
+<sc-for list="{{ c.l }}" as="l" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center"><div style="position: relative; width: 64px; height: 64px; overflow: hidden"><img src="{{ l.foto }}" alt="" style="position: absolute; max-width: none; left: {{ l.fx }}; top: {{ l.fy }}; width: {{ l.fw }}; height: {{ l.fh }}"></div><div style="line-height: 1.35"><strong style="font-weight: 620">{{ l.n }}</strong><br><span class="nm" style="color: #525B65">{{ l.q }} × {{ l.uni }}</span></div><strong class="nm">{{ l.tot }}</strong></div></sc-for>
+<div style="border-top: 1.5px solid #0D0F12; padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline"><span>Total con IVA</span><strong class="nm lg" style="font-size: 26px">{{ c.totT }}</strong></div></section>
+<section class="mu" style="background: #fff; padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 16px"><h2 class="lg" style="font-size: 24px">Entrega</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px"><dt style="color: #525B65">Forma</dt><dd style="margin: 0">{{ c.envN }}</dd><dt style="color: #525B65">Para</dt><dd style="margin: 0">{{ dirT }}</dd><dt style="color: #525B65">Seguimiento</dt><dd class="nm" style="margin: 0; font-weight: 650">{{ seg }}</dd></dl>
+<h3 style="font-size: 17px; font-weight: 700; margin-top: 8px">Emails que te hemos enviado</h3>
+<div style="display: flex; flex-direction: column"><sc-for list="{{ mails }}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.abre }}" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 48px; padding: 0; border: 0; border-top: 1px solid #CFD5DA; background: none; text-align: left"><span style="font-weight: 600">{{ m.a }}</span><span class="nm" style="color: #525B65; font-size: 15px; white-space: nowrap">{{ m.h }}</span></button></sc-for></div>
+<a class="b b-n" href="{{ wa }}">Preguntar por este pedido</a></section>
+</div>
+<sc-if value="{{ hayMail }}" hint-placeholder-val="{{ false }}"><div class="entra" style="width: 100%; max-width: 640px; margin-inline: auto; box-shadow: 0 30px 70px -40px rgba(13,15,18,.6)"><dc-import name="Correo" tipo="{{ mailT }}" num="{{ num }}" hint-size="100%,1000px"></dc-import></div></sc-if>
+</div>
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={txt:null,mal:false,mail:null};}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+renderVals(){const I=window.IMMO,suelta=!this.props.marco;if(!I)return {suelta,peds:[],pasos:[],c:{l:[]},mails:[],rt:{}};const s=this.state;const p=I.pedido(I.S.ult)||I.S.ped[0];const c=I.cuenta(p.lin,p.env),est=p.est;const dig=!c.fis,tienda=p.env==='tienda';
+const T=[['Pedido recibido','Esperamos el ingreso de la transferencia para prepararlo.'],['Pago confirmado','Ya lo tenemos en cola de preparación en Castellón.'],[dig?'Tu activación está lista':'Pedido preparado',dig?'Tienes las instrucciones en tu email.':tienda?'Puedes pasar a recogerlo por Castellón.':'Está embalado y espera a la agencia.'],[dig?'Activación enviada':'Va de camino','Salió de Castellón hacia '+p.ciu+'.'],['Entregado','Si algo no encaja, escríbenos y lo vemos.']];
+const m=I.rutaMapa(p.cp);const va=(n)=>this.setState({txt:null,mal:false,mail:null},()=>I.pon({ult:n}));
+const mk=[['confirmado',0],['pago',1],[dig?'licencia':null,2],['enviado',3],['entregado',4]].filter(x=>x[0]&&x[1]<=est&&!(x[0]==='enviado'&&(tienda||dig)));
+return {suelta,titular:T[est][0],detalle:T[est][1],txt:s.txt??p.num,mal:s.mal,escribe:(e)=>this.setState({txt:e.target.value,mal:false}),busca:(e)=>{e.preventDefault();const n=(s.txt??p.num).trim().toUpperCase();if(I.pedido(n))va(n);else this.setState({mal:true});},
+peds:I.S.ped.slice(0,6).map(x=>({n:x.num,on:x.num===p.num,elige:()=>va(x.num)})),mapa:I.MAPA,viaja:!dig&&!tienda,rt:{d:m.d,ax:m.a[0],ay:m.a[1],bx:m.b[0],by:m.b[1],ty:m.b[1]-22},ciu:p.ciu,clsRuta:est===3?'ruta':'',finCol:est===4?'#0A7146':'#07090B',mapaTxt:'Mapa de la ruta de Castellón a '+p.ciu,
+pasos:I.ESTADOS.map((n,i)=>({n:i===3&&tienda?'Listo para recoger':i===4&&tienda?'Recogido':n,h:i<=est?I.hora(p.h[i]||p.t):'Pendiente',f:i<=est?'#E0161F':'#AEB7BF',ok:i<est||est===4?1:0,l:i<est?1:0,c:i<=est?'#0D0F12':'#525B65',cls:i===est&&est<4?'late':''})),
+num:p.num,c,dirT:tienda?'Recogida en C/ Juan Ramón Jiménez, 25, Castellón':dig?p.email:p.dir+', '+p.cp+' '+p.ciu,seg:p.seg||(dig||tienda?'No hace falta':'Te lo enviamos cuando salga'),
+mails:mk.map(x=>{const q=I.CORREOS.find(z=>z.k===x[0]);return {a:q.a,h:I.hora(p.h[x[1]]||p.t),on:s.mail===x[0],abre:()=>this.setState({mail:s.mail===x[0]?null:x[0]})};}),hayMail:!!s.mail,mailT:s.mail,wa:'https://wa.me/34648819130?text='+encodeURIComponent('Hola, os escribo por el pedido '+p.num)};}
+}
+</script>
+</body>
+</html>

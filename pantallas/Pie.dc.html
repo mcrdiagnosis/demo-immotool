@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pie de página</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer class="im osc" style="background: #0D0F12; color: #fff">
+<div class="caja" style="padding-block: 56px 32px; display: flex; flex-direction: column; gap: 44px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px"><strong class="lg" style="font-size: 24px">IMMOTOOL</strong><p style="color: #C3CAD1; max-width: 30ch">Electrónica del automóvil para talleres, cerrajeros y especialistas en inmovilizadores.</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><strong style="padding-bottom: 6px">Comprar</strong>
+<a class="sub" href="Catalogo.dc.html" onClick="{{ todo }}" style="line-height: 32px">Todo el catálogo</a><a class="sub" href="Catalogo.dc.html" onClick="{{ ofertas }}" style="line-height: 32px">Ofertas</a><a class="sub" href="Seguimiento.dc.html" onClick="{{ seguir }}" style="line-height: 32px">Seguir mi pedido</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><strong style="padding-bottom: 6px">Contacto</strong><a class="sub" href="https://wa.me/34648819130" style="line-height: 32px">WhatsApp +34 648 819 130</a><span style="color: #C3CAD1">C/ Juan Ramón Jiménez, 25<br>12006 Castellón, España</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start"><strong style="padding-bottom: 6px">Empresa</strong><a class="sub" href="https://www.immotool.es/about-us" style="line-height: 32px">Nuestra compañía</a><a class="sub" href="https://www.immotool.es/privacy" style="line-height: 32px">Política de privacidad</a><a class="sub" href="https://www.immotool.es/descargas" style="line-height: 32px">Descargas</a><a class="sub" href="Panel.dc.html" onClick="{{ panel }}" style="line-height: 32px">Panel de administración</a></div>
+</div>
+<div class="es" style="border-top: 1px solid #3A424B; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: #C3CAD1"><span>© IMMOTOOL AUTOMOTIVE SOLUTIONS S.L.U.</span><span>RII-AEE 24475</span><span>RII-PYA 10407</span><span>Propuesta de diseño no oficial. Tienda oficial: <a href="https://www.immotool.es" style="text-decoration: underline">www.immotool.es</a></span></div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":380}}'>
+class Component extends DCLogic {
+renderVals(){const I=window.IMMO;const v=(r,x)=>(e)=>I&&I.ir(r,x,e);return {todo:v('catalogo',{fil:{}}),ofertas:v('catalogo',{fil:{oferta:1}}),seguir:v('seguimiento'),panel:v('panel')};}
+}
+</script>
+</body>
+</html>

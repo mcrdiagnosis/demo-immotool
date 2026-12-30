@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo IMMOTOOL</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #F3F5F6">
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<div class="caja" style="padding-block: clamp(28px, 3.4vw, 48px) 88px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 28px">
+<div><h1 class="xl" style="font-size: clamp(34px, 5vw, 68px)">{{ titulo }}</h1><p aria-live="polite" class="nm" style="margin-top: 10px; color: #525B65">{{ cuantos }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #525B65">Ordenar<select class="campo" value="{{ f.o }}" onChange="{{ orden }}" style="width: 210px; color: #0D0F12; font-size: 16px"><option value="">Recomendados</option><option value="barato">Precio, de menor a mayor</option><option value="caro">Precio, de mayor a menor</option><option value="nombre">Nombre</option></select></label></div>
+</div>
+<div class="lat">
+<button type="button" class="mov b b-l" onClick="{{ filtra }}" aria-expanded="{{ abF }}" style="width: 100%; justify-content: center; align-content: center">{{ filT }}</button>
+<aside aria-label="Filtros" class="{{ clsF }}" style="flex: 1 1 250px; max-width: 100%; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column"><h2 style="font-size: 16px; font-weight: 700; padding-bottom: 8px">Familia</h2>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="7"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.elige }}" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; border: 0; border-top: 1px solid #CFD5DA; background: none; padding: 0; text-align: left; font-weight: {{ c.peso }}; color: {{ c.tono }}"><span>{{ c.n }}</span><span class="nm" style="color: #525B65; font-weight: 400">{{ c.t }}</span></button></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Marca del coche<select class="campo" value="{{ f.m }}" onChange="{{ coche }}" style="font-weight: 400"><option value="">Todas</option><sc-for list="{{ coches }}" as="m" hint-placeholder-count="3"><option value="{{ m.n }}">{{ m.x }}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Fabricante<select class="campo" value="{{ f.b }}" onChange="{{ fabr }}" style="font-weight: 400"><option value="">Todos</option><sc-for list="{{ fabs }}" as="m" hint-placeholder-count="3"><option value="{{ m.n }}">{{ m.x }}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700">Precio máximo<select class="campo" value="{{ f.max }}" onChange="{{ tope }}" style="font-weight: 400"><option value="">Sin límite</option><option value="50">50 €</option><option value="150">150 €</option><option value="500">500 €</option><option value="1500">1.500 €</option></select></label>
+</div>
+<div style="display: flex; flex-direction: column">
+<label style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 1px solid #CFD5DA; cursor: pointer">Disponible ahora<input class="sw" type="checkbox" checked="{{ f.stock }}" onChange="{{ soloStock }}"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-block: 1px solid #CFD5DA; cursor: pointer">En oferta<input class="sw" type="checkbox" checked="{{ f.oferta }}" onChange="{{ soloOferta }}"></label>
+</div>
+</aside>
+<div style="flex: 999 1 560px; min-width: 0">
+<sc-if value="{{ hayChips }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="1"><button type="button" class="chip" onClick="{{ c.quita }}" aria-label="{{ c.et }}">{{ c.n }}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2"><path d="M1 1l10 10M11 1L1 11"></path></svg></button></sc-for><button type="button" class="chip" onClick="{{ limpia }}" style="border-color: transparent; background: none; text-decoration: underline">Quitar filtros</button></div></sc-if>
+<div class="rej"><sc-for list="{{ lista }}" as="o" hint-placeholder-count="12"><div><dc-import name="Tarjeta" pid="{{ o.id }}" hint-size="100%,470px" style="display: block; height: 100%"></dc-import></div></sc-for></div>
+<sc-if value="{{ nada }}" hint-placeholder-val="{{ false }}"><div class="mu" style="background: #fff; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><p class="lg" style="font-size: 28px">No tenemos nada con esos filtros</p><p style="color: #525B65; max-width: 48ch">Quita alguno o mándanos la referencia de la llave o la centralita y te decimos si podemos conseguirlo.</p><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="b b-n" onClick="{{ limpia }}">Quitar filtros</button><a class="b b-l" href="https://wa.me/34648819130">Preguntar por WhatsApp</a></div></div></sc-if>
+<sc-if value="{{ quedan }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: center; padding-top: 32px"><button type="button" class="b b-l" onClick="{{ masP }}">{{ masTxt }}</button></div></sc-if>
+</div>
+</div>
+</div>
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={n:16,fk:'',ab:false};}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+renderVals(){const I=window.IMMO,suelta=!this.props.marco;if(!I)return {suelta,f:{},cats:[],coches:[],fabs:[],chips:[],lista:[]};const f=I.S.fil||{};
+const fk=JSON.stringify(f);if(fk!==this.fk){this.fk=fk;this.tope=16;}const n=this.tope;const pon=(o)=>{const z={...f,...o};Object.keys(z).forEach(k=>{if(!z[k])delete z[k];});I.pon({fil:z});};
+const r=I.buscar(f);const sin=(k)=>{const z={...f};delete z[k];return z;};const cn=(I.CATS.find(c=>c[0]===f.c)||[])[1];
+const chips=[];const ch=(k,t)=>{if(f[k])chips.push({n:t,et:'Quitar filtro '+t,quita:()=>pon({[k]:null})});};ch('q','«'+f.q+'»');ch('c',cn);ch('m',f.m);ch('b',f.b);ch('max','Hasta '+f.max+' €');ch('stock','Disponible ahora');ch('oferta','En oferta');
+return {suelta,abF:this.state.ab,clsF:'filtros'+(this.state.ab?' ab':''),filT:this.state.ab?'Ocultar filtros':'Filtrar',filtra:()=>this.setState({ab:!this.state.ab}),f:{o:f.o||'',m:f.m||'',b:f.b||'',max:f.max||'',stock:!!f.stock,oferta:!!f.oferta},titulo:f.q?'«'+f.q+'»':f.m?'Todo para '+f.m:cn||f.b||(f.oferta?'Ofertas':'Catálogo'),cuantos:r.length+(r.length===1?' producto':' productos'),
+cats:[['','Todo']].concat(I.CATS).map(c=>({n:c[1],t:I.buscar({...sin('c'),...(c[0]?{c:c[0]}:{})}).length,on:(f.c||'')===c[0],peso:(f.c||'')===c[0]?750:450,tono:(f.c||'')===c[0]?'#C3121A':'#0D0F12',elige:()=>pon({c:c[0]})})),
+coches:I.marcasCoche().map(m=>({n:m.n,x:m.n+' ('+m.t+')'})),fabs:I.marcas().map(m=>({n:m.n,x:m.n+' ('+m.t+')'})),
+orden:(e)=>pon({o:e.target.value}),coche:(e)=>pon({m:e.target.value}),fabr:(e)=>pon({b:e.target.value}),tope:(e)=>pon({max:+e.target.value||0}),soloStock:()=>pon({stock:f.stock?0:1}),soloOferta:()=>pon({oferta:f.oferta?0:1}),limpia:()=>I.pon({fil:{}}),
+chips,hayChips:chips.length>0,lista:r.slice(0,n).map(p=>({id:p.id})),nada:!r.length,quedan:r.length>n,masTxt:'Ver '+Math.min(16,r.length-n)+' más',masP:()=>{this.tope+=16;this.forceUpdate();}};}
+}
+</script>
+</body>
+</html>

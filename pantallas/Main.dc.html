@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IMMOTOOL, prototipo completo</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+<script src="assets/particulas.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #F3F5F6; min-height: 100%">
+<sc-if value="{{ tienda }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40; view-transition-name: cabecera"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<sc-if value="{{ r.inicio }}" hint-placeholder-val="{{ true }}"><main><dc-import name="Inicio" marco="{{ true }}" hint-size="100%,4400px"></dc-import></main></sc-if>
+<sc-if value="{{ r.catalogo }}" hint-placeholder-val="{{ false }}"><main><dc-import name="Catalogo" marco="{{ true }}" hint-size="100%,1600px"></dc-import></main></sc-if>
+<sc-if value="{{ r.producto }}" hint-placeholder-val="{{ false }}"><main><dc-import name="Producto" marco="{{ true }}" hint-size="100%,1600px"></dc-import></main></sc-if>
+<sc-if value="{{ r.pago }}" hint-placeholder-val="{{ false }}"><main><dc-import name="Pago" marco="{{ true }}" hint-size="100%,1200px"></dc-import></main></sc-if>
+<sc-if value="{{ r.seguimiento }}" hint-placeholder-val="{{ false }}"><main><dc-import name="Seguimiento" marco="{{ true }}" hint-size="100%,1100px"></dc-import></main></sc-if>
+<sc-if value="{{ r.panel }}" hint-placeholder-val="{{ false }}"><dc-import name="Panel" marco="{{ true }}" hint-size="100%,1200px"></dc-import></sc-if>
+<sc-if value="{{ tienda }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4900}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={r:'inicio'};}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+alMontar(){this.offR=window.IMMO.enrutar((r)=>this.pasa(r));}
+alSalir(){this.offR&&this.offR();}
+pasa(r){const arriba=()=>{try{window.scrollTo(0,0);document.scrollingElement&&(document.scrollingElement.scrollTop=0);}catch(e){}};const cambia=(fin)=>this.setState({r},()=>{arriba();fin&&fin();});
+if(document.startViewTransition&&!window.IMMO.quieto()){try{const t=document.startViewTransition(()=>new Promise(ok=>cambia(ok)));t.ready&&t.ready.catch(()=>{});t.finished&&t.finished.catch(()=>{});return;}catch(e){}}cambia();}
+renderVals(){const r=this.state.r;return {r:{inicio:r==='inicio',catalogo:r==='catalogo',producto:r==='producto',pago:r==='pago',seguimiento:r==='seguimiento',panel:r==='panel'},tienda:r!=='panel'};}
+}
+</script>
+</body>
+</html>

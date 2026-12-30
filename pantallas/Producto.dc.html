@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha de producto</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #F3F5F6">
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<div class="caja" style="padding-block: 20px clamp(56px, 6vw, 88px)">
+<nav aria-label="Ruta" class="es" style="display: flex; flex-wrap: wrap; gap: 4px 10px; color: #525B65"><a class="sub" href="Catalogo.dc.html" onClick="{{ aTodo }}" style="line-height: 44px">Catálogo</a><span aria-hidden="true" style="line-height: 44px">/</span><a class="sub" href="Catalogo.dc.html" onClick="{{ aCat }}" style="line-height: 44px">{{ p.catN }}</a><span aria-hidden="true" style="line-height: 44px">/</span><a class="sub" href="Catalogo.dc.html" onClick="{{ aFab }}" style="line-height: 44px">{{ p.b }}</a></nav>
+<div class="dos" style="margin-top: 10px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="mu" onMouseMove="{{ mueve }}" onMouseLeave="{{ suelta3d }}" style="background: #fff; aspect-ratio: 1 / .92; position: relative; overflow: hidden; perspective: 900px; display: grid; place-items: center; view-transition-name: ficha">
+<div ref="{{ refFoto }}" style="position: relative; width: 78%; aspect-ratio: 1; overflow: hidden; transition: transform .25s ease-out">
+<sc-if value="{{ lamina }}" hint-placeholder-val="{{ true }}"><img src="{{ p.foto }}" alt="{{ p.n }}" style="position: absolute; max-width: none; object-fit: contain; left: {{ p.fx }}; top: {{ p.fy }}; width: {{ p.fw }}; height: {{ p.fh }}"></sc-if>
+<sc-if value="{{ grande }}" hint-placeholder-val="{{ false }}"><img src="{{ foto }}" alt="{{ p.n }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain"></sc-if>
+</div>
+<sc-if value="{{ p.hayAntes }}" hint-placeholder-val="{{ false }}"><span class="nm lg" style="position: absolute; left: 0; top: 0; background: #E0161F; color: #fff; padding: 12px 16px; font-size: 22px">{{ p.desc }}</span></sc-if>
+</div>
+<sc-if value="{{ hayFotos }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px"><sc-for list="{{ fotos }}" as="f" hint-placeholder-count="4"><button type="button" aria-label="{{ f.et }}" aria-pressed="{{ f.on }}" onClick="{{ f.elige }}" style="border: 2px solid {{ f.borde }}; background: #fff; border-radius: 3px; padding: 8px; aspect-ratio: 1; transition: border-color .2s"><img src="{{ f.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: contain"></button></sc-for></div></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px"><a class="sub" href="Catalogo.dc.html" onClick="{{ aFab }}" style="align-self: flex-start; font-weight: 650; color: #C3121A">{{ p.b }}</a><h1 class="lg" style="font-size: clamp(28px, 3vw, 42px)">{{ p.n }}</h1></div>
+<sc-if value="{{ hayDs }}" hint-placeholder-val="{{ true }}"><p style="font-size: 18px; color: #2B3138; max-width: 60ch">{{ p.ds }}</p></sc-if>
+<sc-if value="{{ hayCoche }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="color: #525B65">Para</span><sc-for list="{{ coche }}" as="m" hint-placeholder-count="2"><a class="chip" href="Catalogo.dc.html" onClick="{{ m.ver }}" style="font-weight: 600">{{ m.n }}</a></sc-for></div></sc-if>
+<sc-if value="{{ hayExt }}" hint-placeholder-val="{{ false }}"><fieldset style="border: 0; padding: 0; margin: 0"><legend style="font-weight: 700; padding: 0 0 8px">Añade las activaciones que necesites</legend><div style="display: flex; flex-direction: column; max-height: 292px; overflow-y: auto; background: #fff; border: 1.5px solid #CFD5DA; border-radius: 3px"><sc-for list="{{ ext }}" as="x" hint-placeholder-count="6"><label style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 14px; border-bottom: 1px solid #E1E5E9; cursor: pointer; background: {{ x.fondo }}"><input type="checkbox" checked="{{ x.on }}" onChange="{{ x.marca }}" style="width: 20px; height: 20px; margin: 0; accent-color: #E0161F"><span style="line-height: 1.3">{{ x.n }}</span><span class="nm" style="font-weight: 650">{{ x.p }}</span></label></sc-for></div></fieldset></sc-if>
+<div class="mu2" style="background: #fff; padding: clamp(18px, 2vw, 28px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px"><strong class="lg nm" style="font-size: clamp(34px, 3.6vw, 50px)">{{ total }}</strong><span style="color: #525B65">{{ p.ivaTxt }}</span><sc-if value="{{ p.hayAntes }}" hint-placeholder-val="{{ false }}"><s class="nm" style="font-size: 20px; color: #525B65">{{ p.antes }}</s></sc-if></div>
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ p.punto }}"></span>{{ p.estado }}</div>
+<sc-if value="{{ p.comprable }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="display: flex; align-items: center; border: 1.5px solid #8A949E; border-radius: 3px"><button type="button" onClick="{{ menos }}" aria-label="Quitar uno" style="width: 48px; height: 52px; border: 0; background: none; font-size: 22px">−</button><span class="nm" aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 700">{{ q }}</span><button type="button" onClick="{{ mas }}" aria-label="Añadir uno" style="width: 48px; height: 52px; border: 0; background: none; font-size: 22px">+</button></div>
+<button type="button" class="b b-r" onClick="{{ meter }}" style="flex: 1 1 200px; min-height: 55px; font-size: 18px">Añadir a la cesta</button>
+<a class="b b-l" href="Pago.dc.html" onClick="{{ ya }}" style="flex: 1 1 150px; min-height: 55px">Comprar ahora</a></div></sc-if>
+<a class="b b-n" href="{{ wa }}" style="min-height: 52px">{{ waTxt }}</a>
+</div>
+</div>
+</div>
+<div class="dos" style="margin-top: clamp(48px, 5vw, 80px); align-items: start">
+<h2 class="xl" style="font-size: clamp(30px, 3.4vw, 48px)">Ficha técnica</h2>
+<dl class="nm" style="margin: 0"><sc-for list="{{ ficha }}" as="d" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 20px; padding: 13px 0; border-top: 1px solid #CFD5DA"><dt style="color: #525B65">{{ d.k }}</dt><dd style="margin: 0; font-weight: 600">{{ d.v }}</dd></div></sc-for></dl>
+</div>
+<h2 class="xl" style="font-size: clamp(30px, 3.4vw, 48px); margin: clamp(48px, 5vw, 80px) 0 24px">También en {{ p.catN }}</h2>
+<div class="rej"><sc-for list="{{ rel }}" as="o" hint-placeholder-count="5"><div><dc-import name="Tarjeta" pid="{{ o.id }}" hint-size="100%,470px" style="display: block; height: 100%"></dc-import></div></sc-for></div>
+</div>
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={q:1,f:0,x:{}};this.rF=(e)=>{this.fEl=e;};}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+alCambiar(){const s=window.IMMO.S.sel;if(this.id!==undefined&&s!==this.id){this.id=s;this.setState({q:1,f:0,x:{}});}else this.forceUpdate();}
+renderVals(){const I=window.IMMO,suelta=!this.props.marco;if(!I)return {suelta,p:{},fotos:[],coche:[],ext:[],ficha:[],rel:[]};const id=I.S.sel||588;this.id=I.S.sel;const p0=I.prod(id),p=I.vista(p0),s=this.state,G=I.IMG;const ir=(r,x)=>(e)=>I.ir(r,x,e);
+const F={588:[G.ecu3d,G.ecufrente,G.ecuconectores,G.ecukit],123:['assets/maletin.webp',G.kess3],586:['assets/dc706.webp'],630:[G.godiagbdc3],526:[G.godiag5c,G.godiagbdc3]}[id]||[];
+const E=id===123?[['Coche y vehículo ligero, OBD',2090],['Coche y vehículo ligero, Bench-Boot',1750],['Moto, ATV y UTV, OBD',910],['Moto, ATV y UTV, Bench-Boot',630],['Agrícola, camiones y buses, OBD',2090],['Agrícola, camiones y buses, Bench-Boot',1750],['Marino y PWC, OBD',910],['Marino y PWC, Bench-Boot',630],['Full coche y vehículo ligero',2190],['Full agrícola, camiones y bus',3390],['Full moto, ATV y UTV',1490],['Full marino y PWC',1490]]:[];
+const k=I.S.iva?1.21:1,extra=E.reduce((a,x,i)=>a+(s.x[i]?x[1]:0),0),pu=(p0.p||0)+extra,ex=E.filter((x,i)=>s.x[i]).map(x=>x[0]).join(' + ');
+const T=id===588?[['Sistema operativo','Windows 10 o superior'],['Modos','OBD, BENCH, BOOT y JTAG/BDM'],['Protocolos','CAN ISO 11898, J1708, ISO 15765, SAE J1939, ISO 9141, KWP2000, SAE J1850'],['Procesadores','STM32H723 y STM32F407'],['Tensión de trabajo','14 / 24 V DC'],['Temperatura de trabajo','De −10 a 55 °C'],['Dimensiones','176 × 115 × 31,7 mm'],['Peso','0,7 kg']]:[['Fabricante',p.b],['Familia',p.catN],['Entrega',p.d?'Digital, por email':'Envío desde España o recogida en Castellón']].concat(p.m?[['Marca del coche',p.m.join(', ')]]:[]).concat([['Referencia en tienda','IMT-P'+p.id]]);
+const rel=I.buscar({c:p.c,stock:1}).filter(x=>x.id!==id).sort((a,b)=>((b.b===p.b)+(b.m||[]).some(m=>(p.m||[]).includes(m))*2)-((a.b===p.b)+(a.m||[]).some(m=>(p.m||[]).includes(m))*2)).slice(0,5);
+const mete=()=>I.anadir(id,s.q,ex,extra?pu:undefined,this.fEl);
+return {suelta,p,lamina:!F.length||s.f<0,grande:F.length>0&&s.f>=0,foto:F[s.f],hayFotos:F.length>1,fotos:F.map((x,i)=>({src:x,et:'Foto '+(i+1),on:i===s.f,borde:i===s.f?'#0D0F12':'transparent',elige:()=>this.setState({f:i})})),hayDs:!!p.ds,hayCoche:!!p.m,coche:(p.m||[]).map(m=>({n:m,ver:ir('catalogo',{fil:{m}})})),
+hayExt:E.length>0,ext:E.map((x,i)=>({n:x[0],p:'+'+I.eur(x[1]*k),on:!!s.x[i],fondo:s.x[i]?'#FDECEC':'#fff',marca:()=>this.setState(z=>({x:{...z.x,[i]:!z.x[i]}}))})),
+total:p0.p?I.eur(pu*k*s.q):'Consultar precio',q:s.q,mas:()=>this.setState({q:s.q+1}),menos:()=>this.setState({q:Math.max(1,s.q-1)}),meter:mete,ya:(e)=>{I.anadir(id,s.q,ex,extra?pu:undefined,null);I.ir('pago',null,e);},
+wa:'https://wa.me/34648819130?text='+encodeURIComponent('Hola, tengo una duda sobre '+p.n),waTxt:p.comprable?'Consultar compatibilidad por WhatsApp':p.agotado?'Avisadme cuando vuelva a haber':'Pedir precio por WhatsApp',
+ficha:T.map(t=>({k:t[0],v:t[1]})),rel:rel.map(x=>({id:x.id})),aTodo:ir('catalogo',{fil:{}}),aCat:ir('catalogo',{fil:{c:p.c}}),aFab:ir('catalogo',{fil:{b:p.b}}),refFoto:this.rF,
+mueve:(e)=>{if(!this.fEl||I.quieto())return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;this.fEl.style.transform=`rotateY(${x*22}deg) rotateX(${-y*18}deg) scale(1.05)`;},suelta3d:()=>{if(this.fEl)this.fEl.style.transform='none';}};}
+}
+</script>
+</body>
+</html>

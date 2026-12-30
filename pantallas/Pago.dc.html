@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tramitar pedido</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #F3F5F6">
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<sc-if value="{{ comprando }}" hint-placeholder-val="{{ true }}">
+<div class="caja" style="padding-block: clamp(28px, 3.4vw, 48px) 88px">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px"><h1 class="xl" style="font-size: clamp(34px, 5vw, 64px)">Tramitar pedido</h1><div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center"><span style="color: #525B65; font-size: 15px">Demo: lo que escribas no sale de este navegador.</span><button type="button" class="chip" onClick="{{ rellena }}">Rellenar con datos de ejemplo</button></div></div>
+<div class="lat">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<section class="mu" style="background: #fff; padding: clamp(18px, 2.4vw, 32px)">
+<div style="display: flex; align-items: center; gap: 16px"><span class="nm lg" aria-hidden="true" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 3px; font-size: 18px; background: {{ s1.f }}; color: {{ s1.c }}">1</span><h2 class="lg" style="font-size: 24px; flex: 1">Tus datos</h2><sc-if value="{{ s1.hecho }}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" onClick="{{ s1.abre }}">Cambiar</button></sc-if></div>
+<sc-if value="{{ s1.hecho }}" hint-placeholder-val="{{ false }}"><p style="padding: 12px 0 0 56px; color: #525B65">{{ resumen1 }}</p></sc-if>
+<sc-if value="{{ s1.on }}" hint-placeholder-val="{{ true }}">
+<form noValidate="{{ true }}" onSubmit="{{ sigue1 }}" style="padding-top: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{ campos }}" as="k" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; gap: 6px; grid-column: {{ k.col }}"><label for="{{ k.id }}" style="font-weight: 600">{{ k.n }}</label><input class="campo" id="{{ k.id }}" type="{{ k.t }}" autocomplete="{{ k.ac }}" value="{{ k.v }}" onChange="{{ k.pon }}" aria-invalid="{{ k.mal }}"><sc-if value="{{ k.mal }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; color: #C3121A">{{ k.e }}</span></sc-if></div></sc-for>
+</div>
+<button type="submit" class="b b-n" style="align-self: flex-start; min-height: 54px">Continuar con el envío</button>
+</form></sc-if>
+</section>
+<section class="mu" style="background: #fff; padding: clamp(18px, 2.4vw, 32px)">
+<div style="display: flex; align-items: center; gap: 16px"><span class="nm lg" aria-hidden="true" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 3px; font-size: 18px; background: {{ s2.f }}; color: {{ s2.c }}">2</span><h2 class="lg" style="font-size: 24px; flex: 1">Envío</h2><sc-if value="{{ s2.hecho }}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" onClick="{{ s2.abre }}">Cambiar</button></sc-if></div>
+<sc-if value="{{ s2.hecho }}" hint-placeholder-val="{{ false }}"><p style="padding: 12px 0 0 56px; color: #525B65">{{ c.envN }}</p></sc-if>
+<sc-if value="{{ s2.on }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 22px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ digital }}" hint-placeholder-val="{{ false }}"><p>Tu pedido es solo digital: recibirás la activación en tu email, sin gastos de envío.</p></sc-if>
+<sc-for list="{{ envios }}" as="v" hint-placeholder-count="3"><label style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; border: 1.5px solid {{ v.borde }}; border-radius: 3px; cursor: pointer; transition: border-color .2s"><input type="radio" name="envio" checked="{{ v.on }}" onChange="{{ v.elige }}" style="width: 20px; height: 20px; margin: 0; accent-color: #E0161F"><span><strong style="display: block">{{ v.n }}</strong><span style="color: #525B65">{{ v.d }}</span></span><strong class="nm">{{ v.t }}</strong></label></sc-for>
+<button type="button" class="b b-n" onClick="{{ sigue2 }}" style="align-self: flex-start; min-height: 54px; margin-top: 8px">Continuar con el pago</button></div></sc-if>
+</section>
+<section class="mu" style="background: #fff; padding: clamp(18px, 2.4vw, 32px)">
+<div style="display: flex; align-items: center; gap: 16px"><span class="nm lg" aria-hidden="true" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 3px; font-size: 18px; background: {{ s3.f }}; color: {{ s3.c }}">3</span><h2 class="lg" style="font-size: 24px">Pago</h2></div>
+<sc-if value="{{ s3.on }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 22px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ pagos }}" as="v" hint-placeholder-count="4"><label style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px 18px; border: 1.5px solid {{ v.borde }}; border-radius: 3px; cursor: pointer; transition: border-color .2s"><input type="radio" name="pago" checked="{{ v.on }}" onChange="{{ v.elige }}" style="width: 20px; height: 20px; margin: 0; accent-color: #E0161F"><span><strong style="display: block">{{ v.n }}</strong><span style="color: #525B65">{{ v.d }}</span></span></label>
+<sc-if value="{{ v.tj }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 24px; align-items: center; padding: 14px 0 6px">
+<div style="perspective: 1100px"><div class="tarj" style="transform: {{ giro }}"><div class="cara" style="background: linear-gradient(135deg, #2B3138, #0D0F12 60%)"><div style="display: flex; justify-content: space-between; align-items: flex-start"><svg aria-hidden="true" width="46" height="36" viewBox="0 0 46 36" fill="none" stroke="#8A6B1F" stroke-width="1.5"><rect x="1" y="1" width="44" height="34" rx="6" fill="#D9B65A"></rect><path d="M1 13h14v10H1M45 13H31v10h14M15 1v34M31 1v34"></path></svg><span class="es" style="font-size: 14px">Tarjeta de prueba</span></div><span class="nm" style="font-size: clamp(18px, 1.7vw, 24px); letter-spacing: .06em; font-weight: 600">{{ t.nv }}</span><div class="es nm" style="display: flex; justify-content: space-between; font-size: 15px"><span>{{ t.tv }}</span><span>{{ t.cv }}</span></div></div><div class="cara dorso" style="background: #1A1E23"><span style="display: block; height: 44px; margin: 6px -24px 0; background: #000"></span><span class="nm" style="align-self: flex-end; background: #fff; color: #0D0F12; padding: 6px 14px; font-weight: 700">{{ t.sv }}</span><span class="es" style="font-size: 14px">Simulación, sin validez bancaria</span></div></div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"><div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><label for="t-n" style="font-weight: 600">Número de tarjeta</label><input id="t-n" class="campo nm" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" value="{{ t.n }}" onChange="{{ t.pn }}" aria-invalid="{{ t.mal }}"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="t-c" style="font-weight: 600">Caducidad</label><input id="t-c" class="campo nm" inputmode="numeric" autocomplete="off" placeholder="MM/AA" value="{{ t.c }}" onChange="{{ t.pc }}"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="t-s" style="font-weight: 600">CVC</label><input id="t-s" class="campo nm" inputmode="numeric" autocomplete="off" placeholder="123" value="{{ t.s }}" onChange="{{ t.ps }}" onFocus="{{ t.gira }}" onBlur="{{ t.vuelve }}"></div><button type="button" class="chip" onClick="{{ t.prueba }}" style="grid-column: 1 / -1; justify-content: center; font-weight: 600">Usar la tarjeta de prueba</button></div></div>
+<sc-if value="{{ t.mal }}" hint-placeholder-val="{{ false }}"><p role="alert" style="color: #C3121A">{{ t.e }}</p></sc-if></sc-if></sc-for>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 48px; cursor: pointer"><input type="checkbox" checked="{{ acepta }}" onChange="{{ cambiaAcepta }}" style="width: 20px; height: 20px; margin: 0; accent-color: #E0161F; flex: none"><span>He leído y acepto las condiciones de venta y la política de privacidad.</span></label>
+<sc-if value="{{ faltaAcepta }}" hint-placeholder-val="{{ false }}"><p role="alert" style="color: #C3121A">Marca la casilla para poder confirmar el pedido.</p></sc-if>
+<button type="button" class="b b-r" onClick="{{ paga }}" disabled="{{ espera }}" style="min-height: 60px; font-size: 19px">{{ pagaTxt }}</button></div></sc-if>
+</section>
+</div>
+<aside aria-label="Resumen" class="mu" style="flex: 1 1 340px; background: #fff; padding: clamp(18px, 2vw, 28px); display: flex; flex-direction: column; gap: 14px">
+<h2 class="lg" style="font-size: 22px">Resumen</h2>
+<sc-for list="{{ c.l }}" as="l" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; align-items: center"><div style="position: relative; width: 60px; height: 60px; overflow: hidden"><img src="{{ l.foto }}" alt="" style="position: absolute; max-width: none; left: {{ l.fx }}; top: {{ l.fy }}; width: {{ l.fw }}; height: {{ l.fh }}"></div><div style="line-height: 1.3; font-size: 15px"><span style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ l.n }}</span><span class="nm" style="color: #525B65">{{ l.q }} × {{ l.uni }}</span></div><strong class="nm">{{ l.tot }}</strong></div></sc-for>
+<dl class="nm" style="margin: 0; border-top: 1.5px solid #CFD5DA; padding-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px"><dt>Subtotal</dt><dd style="margin: 0; text-align: right">{{ c.subT }}</dd><dt>Envío</dt><dd style="margin: 0; text-align: right">{{ c.envT }}</dd><dt>IVA 21 %</dt><dd style="margin: 0; text-align: right">{{ c.ivaT }}</dd></dl>
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px solid #0D0F12; padding-top: 14px"><strong>Total</strong><strong class="nm lg" style="font-size: 30px">{{ c.totT }}</strong></div>
+</aside>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ banco }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; left: 0; top: 0; width: 100vw; height: 100dvh; z-index: 90; display: grid; place-items: center; background: rgba(7,9,11,.72); backdrop-filter: blur(10px); animation: im-velo .3s both"><div role="dialog" aria-modal="true" aria-label="{{ bk.t }}" class="mu entra" style="background: #fff; width: min(420px, calc(100vw - 32px)); padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center"><h2 class="lg" style="font-size: 24px">{{ bk.t }}</h2><p style="color: #525B65">{{ bk.d }}</p><strong class="nm xl" style="font-size: 44px">{{ c.totT }}</strong>
+<svg aria-hidden="true" viewBox="0 0 120 120" width="120" height="120" fill="none" stroke-width="5"><circle cx="60" cy="60" r="52" stroke="#E3E7EA"></circle><circle class="{{ bk.cls }}" cx="60" cy="60" r="52" stroke="{{ bk.col }}" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{ bk.off }}" transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1.1s ease, stroke .3s"></circle><path d="{{ bk.ic }}" stroke="{{ bk.col2 }}" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<button type="button" class="b b-r" ref="{{ refBk }}" onClick="{{ autoriza }}" disabled="{{ espera }}" style="width: 100%; min-height: 56px; font-size: 18px">{{ bk.b }}</button><button type="button" class="chip" onClick="{{ cancela }}" disabled="{{ espera }}" style="border: 0">Cancelar</button></div></div></sc-if>
+<sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}"><div class="caja" style="padding-block: 96px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start"><h1 class="xl" style="font-size: clamp(34px, 5vw, 64px)">Tu cesta está vacía</h1><p style="font-size: 19px">Añade algún producto para poder tramitar el pedido.</p><a class="b b-r" href="Catalogo.dc.html" onClick="{{ aCat }}">Ver el catálogo</a></div></sc-if>
+<sc-if value="{{ listoP }}" hint-placeholder-val="{{ false }}">
+<section class="osc" style="background: #07090B; color: #fff; overflow: hidden; position: relative"><img src="assets/g_chip.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38"><div class="caja dos" style="position: relative; padding-block: clamp(40px, 5vw, 80px); align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><h1 class="xl entra" style="font-size: clamp(38px, 5.4vw, 76px)">Pedido confirmado</h1><p class="entra" style="font-size: 20px; max-width: 40ch; animation-delay: .1s">Es el <strong class="nm">{{ num }}</strong>. El resumen va a {{ correo }} y te escribiremos en cuanto salga del almacén.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a class="b b-r" href="Seguimiento.dc.html" onClick="{{ aSeg }}">Seguir el pedido</a><a class="b b-w" href="Panel.dc.html" onClick="{{ aPanel }}">Verlo en el panel</a></div></div>
+<svg role="img" aria-label="Candado abierto" viewBox="0 0 420 320" fill="none" stroke="#fff" stroke-width="5" style="width: 100%; max-width: 520px; justify-self: center"><g><path class="traza" d="M140 160H96L70 132H30"></path><path class="traza" d="M140 200H60"></path><path class="traza" d="M140 240H100L74 270H34"></path><path class="traza" d="M280 160H324L350 132H390"></path><path class="traza" d="M280 200H360"></path><path class="traza" d="M280 240H320L346 270H386"></path></g><g fill="#07090B"><circle cx="24" cy="132" r="8"></circle><circle cx="52" cy="200" r="8"></circle><circle cx="28" cy="270" r="8"></circle><circle cx="396" cy="132" r="8"></circle><circle cx="368" cy="200" r="8"></circle><circle cx="392" cy="270" r="8"></circle></g><path class="arco" style="transform-box: fill-box" d="M164 134V92a46 46 0 0 1 92 0v42" stroke-width="22"></path><rect x="140" y="134" width="140" height="132" rx="12" fill="#fff" stroke="none"></rect><path d="M210 178a17 17 0 0 1 9 31l5 31h-28l5-31a17 17 0 0 1 9-31Z" fill="#E0161F" stroke="none"></path></svg>
+</div></section>
+<section style="padding: clamp(36px, 5vw, 72px) 16px; display: flex; flex-direction: column; align-items: center; gap: 24px"><h2 class="lg" style="font-size: 28px; text-align: center">Este es el email que recibe el cliente</h2><div style="width: 100%; max-width: 640px; box-shadow: 0 30px 70px -40px rgba(13,15,18,.6)"><dc-import name="Correo" tipo="{{ tipoC }}" num="{{ num }}" hint-size="100%,1000px"></dc-import></div></section>
+</sc-if>
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={paso:1,d:{},mal:{},env:'casa',pago:'tarjeta',ok:false,falta:false,espera:false,num:null,n:'',c:'',s:'',gir:false,tm:false,bk:0};if(p&&p.muestra==='tarjeta')Object.assign(this.state,{paso:3,ok:true,n:'4242 4242 4242 4242',c:'12/29',s:'123',d:{cli:'Taller de ejemplo',nif:'',email:'taller@ejemplo.test',tel:'600 000 000',dir:'Calle de ejemplo, 1',cp:'28001',ciu:'Madrid'}});if(p&&p.muestra==='confirmado')this.state.num='IMT-1047';this.rB=(e)=>{if(e)e.focus({preventScroll:true});};}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+alSalir(){clearTimeout(this.tp);}
+renderVals(){const I=window.IMMO,suelta=!this.props.marco;if(!I)return {suelta,c:{l:[]},campos:[],envios:[],pagos:[],s1:{},s2:{},s3:{}};const s=this.state;const demo=suelta&&!I.S.cesta.length?[{id:588,q:1},{id:469,q:2}]:null;const lin=demo||I.S.cesta;const c=I.cuenta(lin,s.env);const ped=s.num&&I.pedido(s.num);
+const C=[['cli','Nombre o empresa','text','name','Dinos a nombre de quién va el pedido'],['nif','NIF o CIF (para la factura)','text','off',''],['email','Email','email','email','Escribe un email válido, ahí llega el seguimiento'],['tel','Teléfono','tel','tel','Lo necesita la agencia para la entrega'],['dir','Dirección','text','street-address','Falta la dirección'],['cp','Código postal','text','postal-code','Son 5 cifras'],['ciu','Población','text','address-level2','Falta la población']];
+const val=(k,v)=>k==='nif'?true:k==='email'?/^\S+@\S+\.\S+$/.test(v):k==='cp'?/^\d{5}$/.test(v):v.trim().length>1;
+const st=(n)=>({on:s.paso===n,hecho:s.paso>n,f:s.paso>n?'#0A7146':s.paso===n?'#E0161F':'#DCE1E5',c:s.paso>=n?'#fff':'#404852',abre:()=>this.setState({paso:n})});const ir=(r,x)=>(e)=>I.ir(r,x,e);
+const pagos=I.PAGOS.filter(p=>I.S.pag[p.k]!==false);const pg=pagos.find(p=>p.k===s.pago)||pagos[0]||{};
+const cierra=()=>{if(demo)I.S.cesta=demo;const n=I.comprar({...s.d,env:s.env,pago:pg.k});this.setState({num:n,espera:false,banco:false});try{window.scrollTo(0,0);}catch(e){}};
+return {suelta,comprando:!ped&&lin.length>0,vacio:!ped&&!lin.length,listoP:!!ped,c,s1:st(1),s2:st(2),s3:st(3),resumen1:[s.d.cli,s.d.email,s.d.dir,(s.d.cp||'')+' '+(s.d.ciu||'')].filter(Boolean).join(' · '),
+campos:C.map(k=>({id:'f-'+k[0],n:k[1],t:k[2],ac:k[3],e:k[4],v:s.d[k[0]]||'',mal:!!s.mal[k[0]],col:k[0]==='dir'?'1 / -1':'auto',pon:(e)=>{const v=e.target.value;this.setState(z=>({d:{...z.d,[k[0]]:v},mal:{...z.mal,[k[0]]:z.mal[k[0]]&&!val(k[0],v)}}));}})),
+rellena:()=>this.setState({d:{cli:'Taller de ejemplo',nif:'',email:'taller@ejemplo.test',tel:'600 000 000',dir:'Calle de ejemplo, 1',cp:'28001',ciu:'Madrid'},mal:{}}),
+sigue1:(e)=>{e.preventDefault();const m={};C.forEach(k=>{if(!val(k[0],s.d[k[0]]||''))m[k[0]]=true;});if(Object.keys(m).length)this.setState({mal:m});else this.setState({mal:{},paso:2});},sigue2:()=>this.setState({paso:3}),
+digital:!c.fis,envios:c.fis?I.ENVIOS.map(v=>({n:v.n,d:v.d,t:+I.S.tar[v.k]?I.eur(+I.S.tar[v.k]):'Gratis',on:s.env===v.k,borde:s.env===v.k?'#0D0F12':'#CFD5DA',elige:()=>this.setState({env:v.k})})):[],
+pagos:pagos.map(v=>({n:v.n,d:v.d,tj:v.k==='tarjeta'&&pg.k==='tarjeta',on:pg.k===v.k,borde:pg.k===v.k?'#0D0F12':'#CFD5DA',elige:()=>this.setState({pago:v.k})})),acepta:s.ok,cambiaAcepta:()=>this.setState({ok:!s.ok,falta:false}),faltaAcepta:s.falta,espera:s.espera,pagaTxt:s.espera?'Confirmando con el banco…':pg.k==='transferencia'?'Confirmar pedido de '+c.totT:'Pagar '+c.totT,
+paga:()=>{if(pg.k==='tarjeta'){const ok=s.n.replace(/\D/g,'')==='4242424242424242',full=/^\d\d\/\d\d$/.test(s.c)&&/^\d{3}$/.test(s.s);if(!ok||!full)return this.setState({tm:ok?2:1});}if(!s.ok)return this.setState({falta:true});if(pg.k==='transferencia')return cierra();this.setState({banco:true,bk:0});},
+autoriza:()=>{this.setState({espera:true,bk:1});this.tp=setTimeout(()=>{this.setState({bk:2});this.tp=setTimeout(cierra,I.quieto()?60:750);},I.quieto()?60:1250);},cancela:()=>this.setState({banco:false,bk:0}),refBk:this.rB,banco:!!s.banco&&!ped,
+bk:{t:pg.k==='bizum'?'Confirma en tu móvil':pg.k==='paypal'?'PayPal':'Tu banco',d:pg.k==='bizum'?'Bizum simulado a IMMOTOOL. No se mueve dinero.':pg.k==='paypal'?'Pago simulado con PayPal. No se mueve dinero.':'Autorización simulada para IMMOTOOL. No se cobra nada.',b:s.bk===2?'Pago autorizado':s.bk===1?'Autorizando…':'Autorizar el pago',off:s.bk?0:100,col:s.bk===2?'#0A7146':'#E0161F',col2:s.bk===2?'#0A7146':'#0D0F12',cls:'',ic:s.bk===2?'M40 62l14 14 28-32':'M44 58V48a16 16 0 0 1 32 0v10M40 58h40v28H40z'},
+giro:s.gir?'rotateY(180deg)':'none',t:{n:s.n,c:s.c,s:s.s,nv:(s.n+'•••• •••• •••• ••••'.slice(s.n.length)),tv:s.d.cli||'Nombre del titular',cv:s.c||'MM/AA',sv:s.s||'•••',mal:!!s.tm,e:s.tm===2?'Faltan la caducidad o el CVC. Pulsa «Usar la tarjeta de prueba» y se rellenan solos.':'Esta demo solo acepta la tarjeta 4242 4242 4242 4242. No escribas una real.',
+pn:(e)=>this.setState({n:e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 '),tm:false}),pc:(e)=>this.setState({c:e.target.value.replace(/\D/g,'').slice(0,4).replace(/^(\d\d)(\d)/,'$1/$2'),tm:false}),ps:(e)=>this.setState({s:e.target.value.replace(/\D/g,'').slice(0,3),tm:false}),gira:()=>this.setState({gir:true}),vuelve:()=>this.setState({gir:false}),prueba:()=>this.setState({n:'4242 4242 4242 4242',c:'12/29',s:'123',tm:false})},
+num:s.num||'',correo:ped?ped.email:'',tipoC:ped?I.correoDe(ped):'confirmado',aSeg:ir('seguimiento'),aPanel:ir('panel',{pv:'pedidos',pn:s.num}),aCat:ir('catalogo',{fil:{}})};}
+}
+</script>
+</body>
+</html>

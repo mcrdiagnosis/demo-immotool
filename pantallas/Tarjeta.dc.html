@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tarjeta de producto</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<article class="im tj mu">
+<a href="Producto.dc.html" onClick="{{ ver }}" style="display: block">
+<div class="foto mu"><div class="z"><img src="{{ p.foto }}" alt="{{ p.n }}" loading="lazy" style="position: absolute; max-width: none; object-fit: contain; left: {{ p.fx }}; top: {{ p.fy }}; width: {{ p.fw }}; height: {{ p.fh }}"></div>
+<div style="position: absolute; left: 0; top: 0; display: flex; gap: 4px; font-weight: 700; font-size: 14px; line-height: 1">
+<sc-if value="{{ p.hayAntes }}" hint-placeholder-val="{{ false }}"><span class="nm" style="background: #E0161F; color: #fff; padding: 8px 10px">{{ p.desc }}</span></sc-if>
+<sc-if value="{{ p.nuevo }}" hint-placeholder-val="{{ false }}"><span style="background: #0D0F12; color: #fff; padding: 8px 10px">Nuevo</span></sc-if>
+</div></div>
+<div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 4px">
+<span class="es" style="font-size: 14px; color: #525B65">{{ p.b }}</span>
+<h3 style="font-size: 16px; font-weight: 620; line-height: 1.3; min-height: 3.9em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">{{ p.n }}</h3>
+</div>
+</a>
+<div class="tf" style="margin-top: auto; padding: 10px 16px 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px">
+<div style="min-width: 0">
+<div class="es" style="font-size: 14px; color: #525B65; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ p.punto }}"></span>{{ p.estado }}</div>
+<div class="nm" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px"><strong class="tp" style="font-size: 20px; font-stretch: 106%; font-weight: 750; white-space: nowrap">{{ p.precio }}</strong><sc-if value="{{ p.hayAntes }}" hint-placeholder-val="{{ false }}"><s style="font-size: 14px; color: #525B65">{{ p.antes }}</s></sc-if></div>
+</div>
+<button type="button" class="mas" aria-label="{{ etiqueta }}" disabled="{{ no }}" onClick="{{ meter }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 3v14M3 10h14"></path></svg></button>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pid":{"editor":"int","default":588},"$preview":{"width":300,"height":500}}'>
+class Component extends DCLogic {
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+renderVals(){const I=window.IMMO;if(!I)return {p:{}};const id=this.props.pid??588;const p=I.vista(this.props.obj||I.prod(id));
+return {p,no:!p.comprable,etiqueta:'Añadir a la cesta: '+p.n,
+ver:(e)=>{const f=e.currentTarget.querySelector('.foto');if(f)f.style.viewTransitionName='ficha';if(this.props.obj)return e.preventDefault();I.ir('producto',{sel:id},e);},
+meter:(e)=>!this.props.obj&&I.anadir(id,1,'',undefined,e.currentTarget.closest('.tj').querySelector('.foto'))};}
+}
+</script>
+</body>
+</html>

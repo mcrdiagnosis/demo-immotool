@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>IMMOTOOL, electrónica del automóvil</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="assets/immotool.css">
+<script src="assets/immotool.js"></script>
+<script src="assets/particulas.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="im" style="background: #07090B">
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; top: 0; z-index: 40"><dc-import name="Cabecera" hint-size="100%,130px"></dc-import></div></sc-if>
+<section ref="{{ rSec }}" class="osc" aria-label="Entra en el coche" style="position: relative; height: {{ alto }}; background: #07090B; color: #fff">
+<div ref="{{ rEsc }}" onPointerMove="{{ mueve }}" onPointerLeave="{{ sale }}" style="position: sticky; top: {{ arriba }}; height: {{ h }}; overflow: hidden; background: #07090B">
+<div class="capa" ref="{{ rC0 }}"><img src="assets/g_cocheA.webp" alt="Coche oscuro en un taller, con los faros encendidos"><div class="lente" ref="{{ rLen }}"><img src="assets/g_rx.webp" alt=""></div></div>
+<div class="capa" ref="{{ rC1 }}" style="opacity: 0"><img src="assets/g_ecu.webp" alt=""></div>
+<div class="capa" ref="{{ rC2 }}" style="opacity: 0"><img src="assets/g_chip.webp" alt=""></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7,9,11,.82), rgba(7,9,11,.35) 38%, transparent 60%), linear-gradient(0deg, rgba(7,9,11,.9), transparent 34%)"></div>
+<div ref="{{ rPun }}" style="transition: opacity .4s">
+<div class="aro" ref="{{ rAro }}" aria-hidden="true" style="width: 260px; height: 260px"></div>
+<sc-for list="{{ mods }}" as="m" hint-placeholder-count="7"><button type="button" class="punto" aria-label="{{ m.et }}" aria-pressed="{{ m.on }}" data-u="{{ m.u }}" data-v="{{ m.v }}" onPointerEnter="{{ m.mira }}" onFocus="{{ m.mira }}" onClick="{{ m.ver }}"><i></i></button></sc-for>
+<a ref="{{ rEti }}" class="mu2" href="Catalogo.dc.html" onClick="{{ modAct.ver }}" style="position: absolute; left: 0; top: 0; background: #fff; color: #0D0F12; padding: 10px 18px 10px 14px; white-space: nowrap; line-height: 1.25"><strong style="display: block; font-stretch: 108%">{{ modAct.n }}</strong><span class="nm" style="font-size: 15px; color: #C3121A; font-weight: 650">{{ modAct.t }}</span></a>
+</div>
+<div class="caja" style="position: absolute; inset: 0; pointer-events: none">
+<div class="nivel" style="position: absolute; top: clamp(28px, 7%, 72px); max-width: min(640px, calc(100% - 32px)); opacity: {{ n0.o }}; transform: {{ n0.t }}; visibility: {{ n0.v }}"><h1 class="xl" style="font-size: clamp(38px, 5.1vw, 76px)">Entra en la electrónica del coche</h1></div>
+<div class="nivel" style="position: absolute; bottom: clamp(96px, 11%, 120px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; max-width: min(430px, calc(100% - 32px)); opacity: {{ n0.o }}; transform: {{ n0.t }}; visibility: {{ n0.v }}"><p class="esc" style="font-size: 19px; line-height: 1.4">Programadores, emuladores, llaves y software para talleres, cerrajeros y especialistas. Toca un módulo para ver qué tenemos para él.</p><a class="b b-r" href="Catalogo.dc.html" onClick="{{ aTodo }}" style="min-height: 56px; font-size: 18px; pointer-events: auto">{{ totalT }}</a></div>
+<div class="nivel" style="position: absolute; bottom: clamp(96px, 11%, 120px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; max-width: min(560px, calc(100% - 32px)); opacity: {{ n1.o }}; transform: {{ n1.t }}; visibility: {{ n1.v }}"><h2 class="xl" style="font-size: clamp(36px, 4.7vw, 70px)">Lee, clona y escribe la centralita</h2><p style="font-size: 19px; line-height: 1.4">OBD, bench y boot, con equipos máster y slave de Alientech, AutoTuner, MagicMotorSport y OBDSTAR.</p><a class="b b-r" href="Catalogo.dc.html" onClick="{{ aEcu }}" style="min-height: 56px; font-size: 18px; pointer-events: auto">Programación ECU</a></div>
+<div class="nivel" style="position: absolute; bottom: clamp(96px, 11%, 120px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; max-width: min(560px, calc(100% - 32px)); opacity: {{ n2.o }}; transform: {{ n2.t }}; visibility: {{ n2.v }}"><h2 class="xl" style="font-size: clamp(36px, 4.7vw, 70px)">Llega al chip sin soldar</h2><p style="font-size: 19px; line-height: 1.4">Sondas y adaptadores GODIAG para llaves BMW y VAG, y plataformas de prueba para el banco.</p><a class="b b-r" href="Catalogo.dc.html" onClick="{{ aLlaves }}" style="min-height: 56px; font-size: 18px; pointer-events: auto">Llaves e inmovilizador</a></div>
+<div role="group" aria-label="Profundidad" style="position: absolute; bottom: 28px; display: flex; gap: 8px; pointer-events: auto"><sc-for list="{{ prof }}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{ d.on }}" onClick="{{ d.ir }}" style="border: 0; background: none; padding: 0; width: clamp(92px, 11vw, 150px); min-height: 44px; text-align: left; color: #fff; font-weight: 600; font-size: 15px"><span aria-hidden="true" style="display: block; height: 3px; margin-bottom: 8px; background: #56616C; overflow: hidden"><i style="display: block; height: 3px; background: #E0161F; transform-origin: left; transition: transform .5s; transform: scaleX({{ d.x }})"></i></span>{{ d.n }}</button></sc-for></div>
+</div>
+</div>
+</section>
+<section class="osc" style="position: relative; overflow: hidden; background: #07090B; color: #fff; min-height: 880px; display: flex; align-items: center">
+<div class="muro" aria-hidden="true"><sc-for list="{{ muro }}" as="col" hint-placeholder-count="8"><div><sc-for list="{{ col.l }}" as="p" hint-placeholder-count="12"><span><img src="{{ p.foto }}" alt="" loading="lazy" style="position: absolute; max-width: none; left: {{ p.fx }}; top: {{ p.fy }}; width: 900%; height: 800%"></span></sc-for></div></sc-for></div>
+<div aria-hidden="true" style="position: absolute; inset: -3px; background: linear-gradient(180deg, #07090B 1%, transparent 22%, transparent 78%, #07090B 99%), linear-gradient(90deg, rgba(7,9,11,.94) 20%, rgba(7,9,11,.5) 60%, rgba(7,9,11,.12))"></div>
+<div class="caja" style="position: relative; padding-block: 88px"><div style="max-width: 640px; display: flex; flex-direction: column; gap: 22px">
+<h2 class="xl rev" style="font-size: clamp(34px, 4.6vw, 66px)">¿Qué tienes en el banco?</h2>
+<div><label for="busca2" style="display: block; font-size: 19px; margin-bottom: 12px">Escribe el coche, la llave o la centralita</label><input id="busca2" class="campo osc-c" type="search" autocomplete="off" placeholder="W204, BDC3, EDC16, Megane…" value="{{ q }}" onChange="{{ escribe }}" style="min-height: 68px; font-size: 24px; padding-inline: 20px; backdrop-filter: blur(14px)"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ marcas }}" as="m" hint-placeholder-count="12"><button type="button" class="chip osc-c" aria-pressed="{{ m.on }}" onClick="{{ m.elige }}">{{ m.n }}</button></sc-for></div>
+<div class="{{ anim }}" aria-live="polite" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ res }}" as="r" hint-placeholder-count="3"><div class="im mu" style="background: #fff; display: grid; grid-template-columns: 76px minmax(0, 1fr) 48px; gap: 16px; align-items: center; padding: 8px 14px 8px 8px"><a class="foto" href="Producto.dc.html" onClick="{{ r.ver }}" tabindex="-1" aria-hidden="true" style="position: relative; display: block; width: 76px; height: 76px; overflow: hidden"><img src="{{ r.foto }}" alt="" style="position: absolute; max-width: none; left: {{ r.fx }}; top: {{ r.fy }}; width: {{ r.fw }}; height: {{ r.fh }}"></a><a href="Producto.dc.html" onClick="{{ r.ver }}"><strong style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 620; line-height: 1.3">{{ r.n }}</strong><span class="nm" style="font-weight: 750">{{ r.precio }}</span></a><button type="button" class="mas" aria-label="{{ r.et }}" onClick="{{ r.meter }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 3v14M3 10h14"></path></svg></button></div></sc-for>
+</div>
+<a class="b b-w" href="Catalogo.dc.html" onClick="{{ verTodos }}" style="align-self: flex-start; min-height: 54px">{{ verTxt }}</a>
+</div></div>
+</section>
+<section class="osc" style="background: #07090B; color: #fff; padding-block: clamp(40px, 5vw, 72px) clamp(64px, 7vw, 104px)"><div class="caja">
+<h2 class="xl rev" style="font-size: clamp(32px, 4vw, 56px); margin-bottom: 32px">Seis familias, un mismo banco</h2>
+<div class="fams"><sc-for list="{{ fams }}" as="f" hint-placeholder-count="6"><a class="{{ f.cls }}" href="Catalogo.dc.html" onClick="{{ f.ver }}" onPointerEnter="{{ f.abre }}" onFocus="{{ f.abre }}" aria-label="{{ f.et }}"><img src="{{ f.img }}" alt="" style="object-position: {{ f.pos }}"><span class="ve" aria-hidden="true"><b class="lg">{{ f.n }}</b></span><span class="ho" aria-hidden="true"><strong class="lg" style="display: block; font-size: clamp(26px, 2.6vw, 38px)">{{ f.n }}</strong><span style="display: block; margin-top: 8px; color: #D5DBE0">{{ f.d }}</span><span class="nm" style="display: block; margin-top: 14px; font-weight: 650">{{ f.t }}</span></span></a></sc-for></div>
+</div></section>
+<section style="position: relative; overflow: hidden; background: #E3E7EA; color: #0D0F12">
+<p class="xl" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: clamp(16px, 2vw, 30px); text-align: center; font-size: {{ eq.gs }}; letter-spacing: -.05em; white-space: nowrap; color: #fff">{{ eq.g }}</p>
+<div onPointerMove="{{ raton }}" onPointerLeave="{{ ratonFuera }}" style="position: relative; height: clamp(440px, 50vw, 740px); touch-action: pan-y"><canvas ref="{{ rCan }}" role="img" aria-label="{{ eq.n }}" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas><div style="position: absolute; inset: 17%; pointer-events: none; perspective: 1200px"><div ref="{{ rGiro }}" style="position: absolute; inset: 0; transition: transform .35s ease-out"><sc-for list="{{ eqs }}" as="e" hint-placeholder-count="4"><img src="{{ e.src }}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ e.op }}; transition: opacity {{ e.tr }}"></sc-for></div></div></div>
+<div class="caja" style="position: relative; padding-bottom: clamp(40px, 5vw, 72px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px"><h2 class="lg" style="font-size: clamp(26px, 3vw, 42px)">{{ eq.n }}</h2><p style="font-size: 18px; max-width: 58ch; min-height: 3em">{{ eq.d }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center"><strong class="nm lg" style="font-size: 32px">{{ eq.p }}</strong><a class="b b-r" href="Producto.dc.html" onClick="{{ eq.ver }}" style="min-height: 56px; font-size: 18px">Ver el equipo</a></div>
+<div role="group" aria-label="Elegir equipo" style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 45%), 1fr)); gap: 8px"><sc-for list="{{ eqs }}" as="e" hint-placeholder-count="4"><button type="button" aria-pressed="{{ e.on }}" onClick="{{ e.elige }}" style="display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 16px; border: 0; border-top: 3px solid {{ e.bo }}; background: {{ e.fo }}; font-weight: 650; text-align: left; transition: background .3s"><img src="{{ e.src }}" alt="" style="width: 74px; height: 52px; object-fit: contain">{{ e.g }}</button></sc-for></div>
+</div>
+</section>
+<section class="osc" style="background: #07090B; color: #fff; overflow: hidden; padding-block: clamp(56px, 6vw, 96px)">
+<div class="caja" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between"><h2 class="xl rev" style="font-size: clamp(32px, 4vw, 56px)">{{ ofTit }}</h2><div style="display: flex; gap: 8px"><button type="button" class="b b-w" onClick="{{ atras }}" aria-label="Ofertas anteriores" style="padding: 0 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4l-6 6 6 6"></path></svg></button><button type="button" class="b b-w" onClick="{{ sigue }}" aria-label="Más ofertas" style="padding: 0 18px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 4l6 6-6 6"></path></svg></button></div></div>
+<div class="cf" ref="{{ rCarr }}" tabindex="0" role="group" aria-label="Productos en oferta"><sc-for list="{{ ofertas }}" as="o" hint-placeholder-count="7"><div style="color: #0D0F12"><dc-import name="Tarjeta" pid="{{ o.id }}" hint-size="300px,490px" style="display: block; height: 100%"></dc-import></div></sc-for></div>
+</section>
+<section class="osc" style="position: relative; background: #07090B; color: #fff; overflow: hidden">
+<img src="assets/g_banco.webp" alt="" style="position: absolute; right: 0; top: 0; width: min(100%, 62vw); height: 100%; object-fit: cover; object-position: 50% 62%; opacity: .55"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #07090B 34%, rgba(7,9,11,.45)), linear-gradient(#07090B, transparent 20%)"></div>
+<div class="caja dos" style="position: relative; padding-block: clamp(64px, 8vw, 128px); align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px; align-items: flex-start"><h2 class="xl" style="font-size: clamp(34px, 4.6vw, 66px)">Pregunta antes de comprar</h2><p style="font-size: 19px; max-width: 42ch">Si no sabes qué adaptador o programador necesitas para una llave o una centralita concreta, mándanos la referencia por WhatsApp y te ayudamos a elegir.</p><a class="b b-r" href="https://wa.me/34648819130" style="min-height: 56px; font-size: 18px">Escribir al +34 648 819 130</a></div>
+<div style="background: rgba(10,12,15,.72); backdrop-filter: blur(16px); padding: 8px clamp(18px, 2vw, 30px)" class="mu">
+<details name="faq" open><summary style="display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-weight: 650; font-size: 19px">¿Qué herramientas necesito para programar llaves de coche?<span class="mm" aria-hidden="true" style="font-size: 26px; line-height: 1; align-self: center">+</span></summary><p style="padding: 0 30px 22px 0; color: #D5DBE0">Depende de la marca, el año y el tipo de llave. Para llaves BMW BDC2, BDC3 y BCP U-Key o llaves VAG 5C/5D existen adaptadores que conectan la placa sin soldar. Consúltanos la referencia de tu llave y te indicamos el equipo compatible.</p></details>
+<details name="faq" style="border-block: 1px solid #3A424B"><summary style="display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-weight: 650; font-size: 19px">¿Vendéis a profesionales y particulares?<span class="mm" aria-hidden="true" style="font-size: 26px; line-height: 1; align-self: center">+</span></summary><p style="padding: 0 30px 22px 0; color: #D5DBE0">Sí. Suministramos a talleres, cerrajeros y especialistas en electrónica del automóvil, y también a particulares con conocimientos técnicos.</p></details>
+<details name="faq"><summary style="display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-weight: 650; font-size: 19px">¿Hacéis envíos a toda España?<span class="mm" aria-hidden="true" style="font-size: 26px; line-height: 1; align-self: center">+</span></summary><p style="padding: 0 30px 22px 0; color: #D5DBE0">Sí, con envío desde España. Consulta los plazos y gastos en la página de envíos o por WhatsApp.</p></details>
+</div></div>
+</section>
+<sc-if value="{{ suelta }}" hint-placeholder-val="{{ true }}"><dc-import name="Pie" hint-size="100%,380px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6000}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={niv:0,mod:0,pin:false,h:820,hh:0,q:'',m:'BMW',k:0,fam:0,eq:0,foto:1};const r=(n)=>(e)=>{this[n]=e;};
+this.R={rSec:r('sec'),rEsc:r('esc'),rC0:r('c0'),rC1:r('c1'),rC2:r('c2'),rLen:r('len'),rAro:r('aro'),rPun:r('pun'),rEti:r('eti'),rCan:r('can'),rCarr:r('carr'),rGiro:r('giro')};this.p=0;this.auto=0;this.lx=null;}
+componentDidMount(){const g=()=>{this.off=window.IMMO.oir(()=>this.alCambiar());this.alMontar&&this.alMontar();this.forceUpdate();};if(window.IMMO)g();else this.w=setInterval(()=>{if(window.IMMO){clearInterval(this.w);g();}},50);}
+alCambiar(){this.forceUpdate();}
+componentWillUnmount(){clearInterval(this.w);this.off&&this.off();this.alSalir&&this.alSalir();}
+alMontar(){const I=window.IMMO;this.vivo=true;
+this.mide=()=>{if(!this.sec)return;const hh=Math.round(this.sec.getBoundingClientRect().top+(window.scrollY||0)),pin=innerHeight<1400&&!I.quieto();const h=pin?Math.max(560,innerHeight-Math.min(hh,150)):820;if(pin!==this.state.pin||h!==this.state.h||hh!==this.state.hh)this.setState({pin,h,hh:Math.min(hh,150)});};
+this.mide();setTimeout(this.mide,600);window.addEventListener('resize',this.mide);setTimeout(()=>{if(this.carr)this.carr.scrollLeft=620;},700);const t=(n)=>{if(!this.vivo)return;this.cuadro(n);this.raf=requestAnimationFrame(t);};this.raf=requestAnimationFrame(t);
+const pt=()=>{if(!this.vivo)return;if(!window.IMMO_PARTICULAS||!this.can){this.tp=setTimeout(pt,120);return;}if(!I.quieto())this.gl=window.IMMO_PARTICULAS(this.can,()=>this.setState({foto:1}));};pt();
+this.rel=setInterval(()=>{if(this.gl&&!this.tocaEq&&!document.hidden)this.equipo((this.state.eq+1)%4);},5600);}
+alSalir(){this.vivo=false;cancelAnimationFrame(this.raf);clearInterval(this.rel);clearTimeout(this.tp);this.gl&&this.gl.parar();window.removeEventListener('resize',this.mide);}
+equipo(i){if(i===this.state.eq)return;if(this.giro)this.giro.style.transform='none';this.setState({eq:i,foto:this.gl?0:1});this.gl&&this.gl.ir(i);}
+punto(u,v){const W=this.esc.clientWidth,H=this.esc.clientHeight,s=Math.max(W/2400,H/1350);return [W/2+(u-.5)*2400*s,H/2+(v-.5)*1350*s];}
+cuadro(n){const e=this.esc;if(!e||!this.c0)return;const I=window.IMMO,q=I.quieto(),W=e.clientWidth,H=e.clientHeight,cl=(x)=>Math.max(0,Math.min(1,x));if(!W)return;
+const rs=this.sec.getBoundingClientRect();let P=0;
+if(this.state.pin){const tot=rs.height-H;P=tot>0?cl((this.state.hh-rs.top)/tot)*2:0;const d=e.getBoundingClientRect().top-this.state.hh;if(P>.12&&P<1.9&&d<-60&&!this.manual)this.manual=true;if(this.manual)e.style.transform=`translateY(${cl((this.state.hh-rs.top)/tot)*tot}px)`;}
+else if(this.fijo!=null)P=this.fijo;else if(!q){const c=(n/1000)%19;P=c<8?0:c<10?(c-8)/2:c<13?1:c<15?1+(c-13)/2:c<17.6?2:2-(c-17.6)/1.4*2;}
+if(rs.bottom<-200||rs.top>innerHeight+200)return;
+this.p+=(P-this.p)*(q?1:.14);const p=this.p,f=[this.punto(.448,.514),this.punto(.645,.38)],L=[this.c0,this.c1,this.c2];
+for(let i=0;i<3;i++){const d=p-i,sal=cl((d-.2)/.8),ent=i?cl((d+.8)/.8):1,el=L[i];const vis=i===0?p<1.02:ent>0.001&&d<1.02;el.style.opacity=vis?1:0;if(!vis)continue;
+const fo=f[Math.min(i,1)];if(i<2&&sal>0||!i){el.style.transformOrigin=fo[0]+'px '+fo[1]+'px';el.style.transform='scale('+(1+sal*sal*5)+')';}
+if(i){const g=f[i-1],R=Math.pow(ent,2)*Math.hypot(W,H)*1.25;if(!(i<2&&sal>0)){el.style.transformOrigin=g[0]+'px '+g[1]+'px';el.style.transform='scale('+(.55+.45*Math.sin(cl(ent/.55)*1.5708))+')';}
+const m=ent>=.985?'none':`radial-gradient(circle at ${g[0]}px ${g[1]}px,#000 ${R*.72}px,transparent ${R}px)`;el.style.maskImage=m;el.style.webkitMaskImage=m;}}
+const M=this.pos[this.state.mod],mp=this.punto(M[1],M[2]);let tx,ty;if(this.cur){tx=this.cur[0];ty=this.cur[1];}else{tx=mp[0];ty=mp[1];if(!q&&!this.elige&&n-(this.ult||0)>2300&&p<.3){this.ult=n;this.setState(s=>({mod:(s.mod+1)%this.pos.length}));}}
+if(this.lx==null){this.lx=tx;this.ly=ty;}this.lx+=(tx-this.lx)*(q?1:.1);this.ly+=(ty-this.ly)*(q?1:.1);const R=Math.max(96,Math.min(170,W*.1))+(q?0:Math.sin(n/700)*4);
+this.len.style.clipPath=`circle(${R}px at ${this.lx}px ${this.ly}px)`;this.aro.style.width=this.aro.style.height=R*2+'px';this.aro.style.transform=`translate(${this.lx-R}px,${this.ly-R}px)`;
+const op=cl(1-p*4);this.pun.style.opacity=op;this.pun.style.visibility=op<.02?'hidden':'visible';
+if(this.w0!==W||this.h0!==H){this.w0=W;this.h0=H;}this.pun.querySelectorAll('.punto').forEach(b=>{const z=this.punto(+b.dataset.u,+b.dataset.v);b.style.transform=`translate(${z[0]}px,${z[1]}px)`;});
+const ew=this.eti.offsetWidth,ex=Math.min(W-ew-16,Math.max(16,mp[0]+18)),ey=mp[1]-R-34;this.eti.style.transform=`translate(${ex}px,${ey}px)`;
+const nv=p<.5?0:p<1.5?1:2;if(nv!==this.state.niv)this.setState({niv:nv});}
+renderVals(){const I=window.IMMO,suelta=!this.props.marco;const s=this.state;
+this.pos=[['Centralita de motor',.448,.514,{c:'ecu'}],['Caja de cambios',.454,.588,{q:'tcu'}],['Cuadro de instrumentos',.556,.481,{q:'cuadro'}],['Bloqueo de dirección',.652,.543,{q:'elv'}],['Airbag',.69,.602,{q:'airbag'}],['Carrocería, BSI y BCM',.739,.493,{q:'bsi'}],['Inmovilizador',.81,.503,{q:'immo off'}]];
+const base={...this.R,suelta,h:s.h+'px',arriba:s.hh+'px',alto:s.pin?s.h*3.2+'px':s.h+'px'};if(!I)return {...base,mods:[],modAct:{},n0:{o:1},n1:{o:0},n2:{o:0},prof:[],muro:[],marcas:[],res:[],fams:[],eq:{},eqs:[],ofertas:[]};
+const ir=(r,x)=>(e)=>I.ir(r,x,e);const mods=this.pos.map((m,i)=>{const t=I.buscar(m[3]).length+' productos';return {n:m[0],t,et:m[0]+', '+t,u:m[1],v:m[2],on:i===s.mod,mira:()=>{this.elige=true;if(i!==this.state.mod)this.setState({mod:i});},ver:ir('catalogo',{fil:m[3]})};});
+const nv=(i)=>({o:s.niv===i?1:0,t:s.niv===i?'none':'translateY('+(s.niv>i?-40:40)+'px)',v:s.niv===i?'visible':'hidden'});
+if(!this.mu){const vs=I.P.filter(p=>p.b!=='FixWave'&&!(p.b==='Alientech'&&p.d)&&p.b!=='TAYG'&&p.b!=='CarEdit');this.mu=[];for(let c=0;c<8;c++){const l=[];for(let j=0;j<6;j++)l.push(I.vista(vs[(c*31+j*17+c*j)%vs.length]));this.mu.push({l:l.concat(l)});}}
+const pr={emuladores:0,llaves:1,ecu:2,diagnosis:3,software:4,taller:5};const f=s.q.trim()?{q:s.q}:{m:s.m},li=I.buscar(f),ord=(s.q.trim()?li:li.slice().sort((a,b)=>pr[a.c]-pr[b.c])).filter(p=>p.p&&!p.x).concat(li.filter(p=>p.x||!p.p)),vi={},res=[];if(!s.q.trim())ord.forEach(p=>{if(!vi[p.c]&&res.length<3){vi[p.c]=1;res.push(p);}});ord.forEach(p=>{if(res.length<3&&!res.includes(p))res.push(p);});
+const FI={ecu:['assets/g_ecu.webp','60% 50%'],llaves:['assets/g_llave.webp','50% 50%'],emuladores:['assets/g_rx.webp','52% 50%'],diagnosis:['assets/g_cuadro.webp','50% 40%'],software:['assets/g_chip.webp','50% 50%'],taller:['assets/g_banco.webp','50% 70%']};
+const E=[[588,'ECU MASTER',I.IMG.ecufrente],[123,'KESS3','assets/maletin.webp'],[630,'BDC3',I.IMG.godiagbdc3],[586,'DC706','assets/dc706.webp']];const ep=I.vista(I.prod(E[s.eq][0]));
+const of=I.buscar({oferta:1}).filter(p=>!p.x).sort((a,b)=>(1-b.p/b.o)-(1-a.p/a.o));const corta=(t)=>{t=t||'';return t.length>170?t.slice(0,170).replace(/\s\S*$/,'')+'…':t;};
+const pasa=(d)=>()=>this.carr&&this.carr.scrollBy({left:d*310,behavior:I.quieto()?'auto':'smooth'});
+return {...base,mods,modAct:mods[s.mod],n0:nv(0),n1:nv(1),n2:nv(2),totalT:'Ver los '+I.visibles().length+' productos',aTodo:ir('catalogo',{fil:{}}),aEcu:ir('catalogo',{fil:{c:'ecu'}}),aLlaves:ir('catalogo',{fil:{c:'llaves'}}),
+prof:['Coche','Centralita','Chip'].map((n,i)=>({n,on:s.niv===i,x:s.niv>=i?1:0,ir:()=>{if(this.state.pin){const r=this.sec.getBoundingClientRect(),y=r.top-this.state.hh+(r.height-this.state.h)*i/2;(document.scrollingElement||document.documentElement).scrollBy({top:y,behavior:'smooth'});}else this.fijo=i;}})),
+mueve:(e)=>{if(e.pointerType==='touch'||this.p>.4)return;const r=this.esc.getBoundingClientRect(),k=this.esc.clientWidth/r.width;this.cur=[(e.clientX-r.left)*k,(e.clientY-r.top)*k];let b=-1,bd=130;this.pos.forEach((m,i)=>{const z=this.punto(m[1],m[2]),d=Math.hypot(z[0]-this.cur[0],z[1]-this.cur[1]);if(d<bd){bd=d;b=i;}});if(b>=0&&b!==this.state.mod)this.setState({mod:b});},sale:()=>{this.cur=null;this.elige=false;},
+muro:this.mu,q:s.q,escribe:(e)=>{const v=e.target.value;this.setState(z=>({q:v,k:z.k+1}));},marcas:I.marcasCoche().slice(0,14).map(m=>({n:m.n,on:!s.q&&m.n===s.m,elige:()=>this.setState(z=>({m:m.n,q:'',k:z.k+1}))})),anim:s.k%2?'ea':'eb',
+res:res.map(p=>({...I.vista(p),et:'Añadir a la cesta: '+p.n,ver:(e)=>{const x=e.currentTarget.parentElement.querySelector('.foto');if(x)x.style.viewTransitionName='ficha';I.ir('producto',{sel:p.id},e);},meter:(e)=>I.anadir(p.id,1,'',undefined,e.currentTarget.parentElement.querySelector('.foto'))})),
+verTodos:ir('catalogo',{fil:f}),verTxt:li.length?(li.length===1?'Ver el resultado':'Ver los '+li.length+' resultados')+(s.q.trim()?'':' para '+s.m):'Nada con ese texto, ver el catálogo',
+fams:I.CATS.map((c,i)=>{const t=I.buscar({c:c[0]}).length+' productos';return {n:c[1],d:c[2],t,et:c[1]+', '+t,img:FI[c[0]][0],pos:FI[c[0]][1],cls:'fam'+(i===s.fam?' on':''),abre:()=>this.setState({fam:i}),ver:ir('catalogo',{fil:{c:c[0]}})};}),
+eq:{g:E[s.eq][1],gs:['min(11.4vw, 210px)','min(18vw, 300px)','min(19vw, 310px)','min(17vw, 290px)'][s.eq],n:ep.n,d:corta(ep.ds),p:ep.precio,src:E[s.eq][2],ver:ir('producto',{sel:ep.id})},eqs:E.map((x,i)=>({g:x[1],src:x[2],op:i===s.eq&&s.foto?1:0,tr:i===s.eq&&s.foto?'.38s ease-in':'.1s',on:i===s.eq,bo:i===s.eq?'#E0161F':'#AEB7BF',fo:i===s.eq?'#fff':'transparent',elige:()=>{this.tocaEq=true;this.equipo(i);}})),
+raton:(e)=>{if(!this.giro||e.pointerType==='touch'||I.quieto()||!this.state.foto)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;this.giro.style.transform=`rotateY(${x*24}deg) rotateX(${-y*18}deg) scale(1.04)`;},ratonFuera:()=>{if(this.giro)this.giro.style.transform='none';},
+ofTit:of.length+' productos rebajados',ofertas:of.slice(0,14).map(p=>({id:p.id})),sigue:pasa(1),atras:pasa(-1)};}
+}
+</script>
+</body>
+</html>
